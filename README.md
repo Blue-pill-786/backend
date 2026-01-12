@@ -267,9 +267,19 @@ It reflects how backend services are built and maintained in real teams.
 
 ---
 
+
+## 🌍 Live API
+
+Base URL:  
+https://backend-07hg.onrender.com
+
+Health check:  
+GET /health
+
+
 ## 👤 Author
 
-Built by **[Your Name]**
+Built by **Ubair**
 Aspiring Backend Engineer
 
 ---
