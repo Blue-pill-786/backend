@@ -2,7 +2,7 @@ import { Router } from "express";
 import {
   addAvailability,
   getProviderAvailability
-} from "../controllers/Availability.controller";
+} from "../controllers/availability.controller";
 import {
   requireAuth,
   requireProvider
