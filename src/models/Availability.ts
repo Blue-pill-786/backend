@@ -14,9 +14,14 @@ const availabilitySchema = new Schema(
     endTime: {
       type: Date,
       required: true
+    },
+    note: {
+      type: String
     }
   },
   { timestamps: true }
 );
+
+availabilitySchema.index({ providerId: 1, startTime: 1, endTime: 1 });
 
 export const Availability = model("Availability", availabilitySchema);

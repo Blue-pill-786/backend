@@ -1,17 +1,21 @@
 import { Router } from "express";
-import {
-  createBooking,
-  acceptBooking,
-  cancelBooking,
-  getMyBookings
-} from "../controllers/booking.controller";
-import { requireAuth, requireProvider } from "../middlewares/auth.middleware";
+import { body } from "express-validator";
+import { requireAuth } from "../middlewares/auth.middleware";
+import { runValidation } from "../middlewares/validate.middleware";
+import { createBooking } from "../controllers/booking.controller";
 
 const router = Router();
 
-router.post("/", requireAuth, createBooking);
-router.post("/:id/accept", requireAuth, requireProvider, acceptBooking);
-router.post("/:id/cancel", requireAuth, cancelBooking);
-router.get("/me", requireAuth, getMyBookings);
+router.post(
+  "/bookings",
+  requireAuth,
+  runValidation([
+    body("providerId").isMongoId(),
+    body("serviceId").isMongoId(),
+    body("startTime").isISO8601(),
+    body("endTime").isISO8601()
+  ]),
+  createBooking
+);
 
 export default router;

@@ -25,14 +25,15 @@ const bookingSchema = new Schema(
       type: Date,
       required: true
     },
-   status: {
-  type: String,
-  enum: ["requested", "accepted", "rejected", "completed", "cancelled"],
-  default: "requested"
-}
-
+    status: {
+      type: String,
+      enum: ["requested", "accepted", "rejected", "completed", "cancelled"],
+      default: "requested"
+    }
   },
   { timestamps: true }
 );
+
+bookingSchema.index({ providerId: 1, startTime: 1, endTime: 1 });
 
 export const Booking = model("Booking", bookingSchema);
